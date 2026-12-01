@@ -1,0 +1,100 @@
+{
+  "kaynak": "Ali_Eren_Yolcu_Portfolyo_Kapak_Tasarimi.pdf, 3000 px render",
+  "boyut": [
+    3000,
+    2427
+  ],
+  "kapak": {
+    "sol": 0,
+    "ust": 0,
+    "sag": 2999,
+    "alt": 2423,
+    "kose_r": 49
+  },
+  "renk": {
+    "deri": "#a85938",
+    "kayis": "#713826",
+    "koyu": "#532718",
+    "altin": "#ceb06d",
+    "krem": "#f2ebde",
+    "ip": "#382b20"
+  },
+  "kulp": {
+    "x0": 1045,
+    "x1": 1955
+  },
+  "cikartmalar": [
+    {
+      "ad": "atak",
+      "no": "01",
+      "konu": "Marka ve Ambalaj",
+      "x0": 302,
+      "y0": 837,
+      "x1": 901,
+      "y1": 1435
+    },
+    {
+      "ad": "fa",
+      "no": "01",
+      "konu": "Marka ve Ambalaj",
+      "x0": 1095,
+      "y0": 925,
+      "x1": 1781,
+      "y1": 1427
+    },
+    {
+      "ad": "web",
+      "no": "02",
+      "konu": "Web ve Arayüz",
+      "x0": 1892,
+      "y0": 1178,
+      "x1": 2362,
+      "y1": 1515
+    },
+    {
+      "ad": "animasyon",
+      "no": "05",
+      "konu": "Video ve Hareketli Grafik",
+      "x0": 250,
+      "y0": 1694,
+      "x1": 755,
+      "y1": 1957
+    },
+    {
+      "ad": "kurgu",
+      "no": "05",
+      "konu": "Video ve Hareketli Grafik",
+      "x0": 1371,
+      "y0": 1697,
+      "x1": 1868,
+      "y1": 1975
+    },
+    {
+      "ad": "urban",
+      "no": "04",
+      "konu": "Reklam ve Afiş",
+      "x0": 2409,
+      "y0": 1559,
+      "x1": 2786,
+      "y1": 2049
+    }
+  ],
+  "etiket": {
+    "x0": 2446,
+    "y0": 348,
+    "x1": 2933,
+    "y1": 1045,
+    "ip_ucu": [
+      2511.5,
+      378.6
+    ],
+    "ip_basi": [
+      1880.0,
+      124.9
+    ],
+    "delik": [
+      2651.3,
+      499.7
+    ]
+  }
+}

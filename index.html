@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ali Eren Yolcu · Portfolyo</title>
+    <meta name="description" content="Ali Eren Yolcu'nun grafik tasarım portfolyosu: marka ve ambalaj, web ve arayüz, tipografi ve yayın, reklam ve afiş, video ve hareketli grafik. Valizi aç, işlere göz at." />
+    <meta name="theme-color" content="#ede4d3" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <!-- Paylaşım kartı (WhatsApp, Instagram, LinkedIn, X): VITE_SITE_URL .env'de, barındırma seçilince dolar -->
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="tr_TR" />
+    <meta property="og:site_name" content="Ali Eren Yolcu · Portfolyo" />
+    <meta property="og:title" content="Ali Eren Yolcu · Grafik Tasarım Portfolyosu" />
+    <meta property="og:description" content="Marka ve ambalaj, web, yayın, afiş ve hareketli grafik işleri. Valizi aç, işlere göz at." />
+    <meta property="og:image" content="https://alierenyolcu.github.io/paylas.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="Havalimanı terminalinde, çıkartmalı kahverengi valizinin yanında duran 3B Ali Eren Yolcu karakteri" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <script type="module" crossorigin src="/assets/index-DJDqmJ-Y.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CZLnPRqV.css">
+  </head>
+  <body>
+    <div id="sahne" aria-hidden="true"></div>
+
+    <div id="pano" class="pano" role="status" aria-label="Kalkış panosu">
+      <div class="pano-ust"><span>KALKIŞ PANOSU</span><span id="pano-saat">--:--</span></div>
+      <div id="pano-satirlar"></div>
+    </div>
+
+    <button id="gec" class="gec" type="button">Girişi geç <span aria-hidden="true">→</span></button>
+
+    <button id="ipucu" class="ipucu gizli" type="button">
+      <span class="ipucu-fare" aria-hidden="true"><span></span></span>
+      <span data-yazi>Valize yaklaşmak için <em>kaydır</em></span>
+    </button>
+
+    <div id="katman" class="katman gizli" aria-label="Valizdeki çıkartmalar"></div>
+    <div id="katman-kart" class="katman gizli" aria-label="Valizin içindeki kartpostallar"></div>
+    <div id="balon" class="balon gizli" role="tooltip"></div>
+
+    <div id="alt-bar" class="alt-bar gizli">
+      <span><b>Ali Eren Yolcu</b> · Portfolyo 2026</span>
+      <button id="bastan" type="button">Baştan oynat ↺</button>
+    </div>
+
+    <div id="bildirim" class="bildirim gizli" role="status"></div>
+
+    <div id="zaman" class="zaman gizli">
+      <button id="zaman-oynat" type="button">❚❚</button>
+      <input id="zaman-cubuk" type="range" min="0" max="1000" value="0" aria-label="Zaman çizelgesi" />
+      <span id="zaman-yazi">0.00 sn</span>
+    </div>
+
+    <noscript><p class="noscript">Bu sayfa 3D sahne için JavaScript gerektiriyor.</p></noscript>
+  </body>
+</html>

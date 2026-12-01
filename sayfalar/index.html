@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="tr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>Ali Eren Yolcu · Portfolyo</title>
+    <meta name="description" content="Ali Eren Yolcu, grafik tasarım portfolyosu: valizin içi, işler ve proje sayfaları." />
+    <meta name="theme-color" content="#ede4d3" />
+    <script>/[?&]gel=astar(&|$)/.test(location.search) && !navigator.webdriver && document.documentElement.classList.add('astar-gelis')</script>
+    <!-- sekme ikonu: 3B sitedeki küçük valiz (portfolyo-web/public'ten kopya); medya/ yayına kopyalandığı için orada -->
+    <link rel="icon" href="medya/ikon/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="medya/ikon/favicon-32.png" sizes="32x32" type="image/png" />
+    <link rel="apple-touch-icon" href="medya/ikon/apple-touch-icon.png" />
+    <link rel="stylesheet" href="src/stil.css" />
+  </head>
+  <body>
+    <button class="atla" type="button">İçeriğe geç</button>
+    <header class="ust" id="ust"></header>
+    <main id="icerik" tabindex="-1"></main>
+    <nav class="rota" id="rota" aria-label="Rota: kalkıştan varışa"></nav>
+
+    <div class="buyutec" id="buyutec" hidden role="dialog" aria-modal="true" aria-label="Görsel büyüteci">
+      <div class="buyutec-ust"><span class="buyutec-sayac"></span><button type="button" class="kapat">Kapat </button></div>
+      <div class="buyutec-sahne"><img alt="" /></div>
+      <div class="buyutec-alt">
+        <button type="button" class="onceki"> Önceki</button>
+        <p class="buyutec-yazi"></p>
+        <button type="button" class="sonraki">Sonraki </button>
+      </div>
+    </div>
+
+    <noscript><p style="padding: 24px">Bu sayfalar JavaScript ile çiziliyor.</p></noscript>
+    <script type="module" src="src/sayfalar.js"></script>
+  </body>
+</html>
