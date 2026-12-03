@@ -20,18 +20,26 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Havalimanı terminalinde, çıkartmalı kahverengi valizinin yanında duran 3B Ali Eren Yolcu karakteri" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/assets/index-DJDqmJ-Y.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-CZLnPRqV.css">
+    <script type="module" crossorigin src="/assets/index-LLDybSn2.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-DPh0uNPa.css">
   </head>
   <body>
     <div id="sahne" aria-hidden="true"></div>
+
+    <!-- Üst başlık (1 Aralık, NUS denetimi): ad ve doğrudan bağlantılar. Adresler main.js'te SAYFALAR'a göre kurulur -->
+    <header id="ust" class="ust-cubuk">
+      <a class="ust-ad" href="./"><b>Ali Eren Yolcu</b><span>Grafik tasarım · 2026</span></a>
+      <nav class="ust-menu" aria-label="Sayfalar">
+        <a data-akis="" href="sayfalar/#/akis">Hakkımda</a>
+        <a data-akis="/01" href="sayfalar/#/akis/01">İşler</a>
+        <a data-akis="/varis" href="sayfalar/#/akis/varis">İletişim</a>
+      </nav>
+    </header>
 
     <div id="pano" class="pano" role="status" aria-label="Kalkış panosu">
       <div class="pano-ust"><span>KALKIŞ PANOSU</span><span id="pano-saat">--:--</span></div>
       <div id="pano-satirlar"></div>
     </div>
-
-    <button id="gec" class="gec" type="button">Girişi geç <span aria-hidden="true">→</span></button>
 
     <button id="ipucu" class="ipucu gizli" type="button">
       <span class="ipucu-fare" aria-hidden="true"><span></span></span>
@@ -42,10 +50,15 @@
     <div id="katman-kart" class="katman gizli" aria-label="Valizin içindeki kartpostallar"></div>
     <div id="balon" class="balon gizli" role="tooltip"></div>
 
-    <div id="alt-bar" class="alt-bar gizli">
-      <span><b>Ali Eren Yolcu</b> · Portfolyo 2026</span>
-      <button id="bastan" type="button">Baştan oynat ↺</button>
-    </div>
+    <!-- Aşama göstergesi: neredesin, ve her aşamaya tek tıkla geçiş (Giriş girişi baştan oynatır) -->
+    <nav id="alt-bar" class="alt-bar" aria-label="Valizde ilerleme">
+      <ol class="asamalar">
+        <li><button type="button" data-asama="0" aria-current="step">Giriş</button></li>
+        <li><button type="button" data-asama="1">Kapak</button></li>
+        <li><button type="button" data-asama="2">Valiz</button></li>
+        <li><button type="button" data-asama="3">İçeri</button></li>
+      </ol>
+    </nav>
 
     <div id="bildirim" class="bildirim gizli" role="status"></div>
 

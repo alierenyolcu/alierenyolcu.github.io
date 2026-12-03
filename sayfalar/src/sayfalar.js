@@ -108,17 +108,19 @@ function ustSerit(iz, akis) {
   document.getElementById('ust').innerHTML =
     `<a class="ust-ad" href="#/akis"><b>ALİ EREN YOLCU</b><span>PORTFOLYO · 2026</span></a>` +
     `<nav class="ust-iz" aria-label="Bulunduğunuz yer">${izHtml(iz)}</nav>` +
-    `<div class="ust-sag">${akis ? `<a class="ust-akis" href="${akis}">${IKON.geri}<span>Akışa dön</span></a>` : ''}` +
-    `<a class="ust-don" href="${VALIZ}" data-valiz>${IKON.valiz}<span>Valize dön</span></a></div>`;
+    `<div class="ust-sag">${akis ? `<a class="ust-akis" href="${akis}" aria-label="Akışa dön">${IKON.geri}<span class="uzun">Akışa dön</span><span class="kisa">Akış</span></a>` : ''}` +
+    `<a class="ust-iletisim" href="${akisAdres('varis')}">İletişim</a>` +
+    `<a class="ust-don" href="${VALIZ}" data-valiz aria-label="Valize dön">${IKON.valiz}<span class="uzun">Valize dön</span><span class="kisa">Valiz</span></a></div>`;
 }
 
-const DURAKLAR = [{ kod: 'KALKIŞ', adres: '#/akis' }, ...konular.map(k => ({ kod: k.kod, adres: akisAdres(k.no) })), { kod: 'VARIŞ', adres: akisAdres('varis') }];
+const DURAKLAR = [{ kod: 'KALKIŞ', ad: 'Kalkış · Hakkımda', adres: '#/akis' }, ...konular.map(k => ({ kod: k.kod, ad: `${k.kod} · ${k.ad}`, adres: akisAdres(k.no) })),
+  { kod: 'VARIŞ', ad: 'Varış · İletişim', adres: akisAdres('varis') }];
 let oncekiKonum = -1;
 function rota(konum, sayfa) {
   const nav = document.getElementById('rota');
   if (!nav.firstChild) {
     nav.innerHTML = `<div class="rota-kap"><ol class="rota-hat">${DURAKLAR.map(d =>
-      `<li class="durak"><a href="${d.adres}"><i></i><span>${d.kod}</span></a></li>`).join('')}</ol>` +
+      `<li class="durak"><a href="${d.adres}" aria-label="${esc(d.ad)}" data-ad="${esc(d.ad)}"><i></i><span>${d.kod}</span></a></li>`).join('')}</ol>` +
       `<span class="rota-valiz" aria-hidden="true">${IKON.valiz}</span></div><span class="rota-sayfa"></span>`;
   }
   nav.querySelector('.rota-kap').style.setProperty('--konum', konum);
@@ -166,6 +168,11 @@ function akisGiris() {
         <a class="kimlik-link" href="${h.behance}" target="_blank" rel="noopener">behance.net/alierenyolcu ${IKON.dis}</a>
       </div>
     </div>
+    <div class="nasil kap"><div class="nasil-kutu">
+      <p class="ufak">NASIL GEZİLİR</p>
+      <p class="nasil-metin">Valizde ${konular.length} bölüm, ${isler.length} durak var: ${konular.map(k => `<b>${k.kod}</b> ${esc(k.ad.toLocaleLowerCase('tr'))}`).join(' · ')}. Her iş bir durak; dersi, kapsamı ve yılı bagaj fişinde yazıyor. Alttaki rota çubuğunda valiz işareti nerede olduğunuzu gösterir; iletişim en sonda, Varış’ta.</p>
+      <a class="nasil-asagi" href="${akisAdres(konular[0].no)}">Aşağı kaydırın ${IKON.asagi}</a>
+    </div></div>
   </section>`;
 }
 
@@ -509,7 +516,6 @@ function akisAc(arg) {
   // yazılar yüklenince satırlar kayabilir; kullanıcı o arada kaydırmadıysa hedefe yeniden otur
   const once = etkilesim;
   document.fonts?.ready.then(() => { if (akisCizili && etkilesim === once && arg) hedefeGit(arg, false); });
-  ipucuGuncelle();
 }
 
 function akisKapat() {
@@ -518,7 +524,6 @@ function akisKapat() {
   aktifDurak = null;
   kok.classList.remove('akis-sayfa');
   akisGozcu?.disconnect();
-  ipucuGuncelle();
 }
 
 function hedefeGit(arg, yumusak) {
@@ -540,7 +545,6 @@ function durakSec(el) {
   rota(konum, el.dataset.sayfa);
   const iz = document.querySelector('#ust .ust-iz');
   if (iz) iz.innerHTML = izHtml(izAkis(konum));
-  ipucuGuncelle();
   if (location.hash !== el.dataset.adres) {
     try { history.replaceState(history.state, '', el.dataset.adres); } catch { /* Safari'nin sık değişim sınırı */ }
   }
@@ -635,19 +639,11 @@ addEventListener('touchend', e => {
   if (dy >= ESIK_DOKUN && tepede()) { cekGoster(1); valizeDon(); } else cekGoster(0);
 }, { passive: true });
 
-// İlk ekrandaki "aşağı kaydırın" ipucu
-const ipucu = document.createElement('a');
-ipucu.className = 'akis-ipucu';
-ipucu.href = akisAdres(konular[0].no);
-ipucu.innerHTML = `<span>AŞAĞI KAYDIRIN</span><b>${konular.length} bölüm · ${isler.length} durak</b>${IKON.asagi}`;
-document.body.appendChild(ipucu);
-function ipucuGuncelle() { ipucu.classList.toggle('gorunur', akisCizili && window.scrollY < 40); }
 let kaydirIstek = 0;
 addEventListener('scroll', () => {
   if (kaydirIstek) return;
   kaydirIstek = requestAnimationFrame(() => {
     kaydirIstek = 0;
-    ipucuGuncelle();
     if (window.scrollY > 0 && cekMiktar) cekSifirla();
   });
 }, { passive: true });
