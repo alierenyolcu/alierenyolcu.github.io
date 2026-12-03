@@ -742,6 +742,7 @@ html.kilitli { overflow: hidden; }
   .rota-sayfa { display: none; }
   .bagaj { grid-template-columns: 58px minmax(0, 1fr); min-height: 0; }
   .barkod, .kocan-kod { display: none; }
+  .bagaj-kocan .ufak { letter-spacing: 0.02em; }
   .bagaj-serit { letter-spacing: 0.14em; font-size: 12px; padding: 12px 16px; }
   .bagaj-kod { font-size: clamp(64px, 21vw, 120px); }
   .cikartma { width: 92px; top: -34px; right: -4px; }
