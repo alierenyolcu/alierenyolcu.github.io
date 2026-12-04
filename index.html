@@ -20,8 +20,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Havalimanı terminalinde, çıkartmalı kahverengi valizinin yanında duran 3B Ali Eren Yolcu karakteri" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/assets/index-D6176AOs.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-YHU75X0V.css">
+    <script type="module" crossorigin src="/assets/index-Z1b1EmAY.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-B9I3IkxI.css">
   </head>
   <body>
     <div id="sahne" aria-hidden="true"></div>
@@ -73,7 +73,8 @@
 
     <!-- Aşama göstergesi: neredesin, ve her aşamaya tek tıkla geçiş (Giriş girişi baştan oynatır).
          3 Aralık (NUS): düğmeler çerçeveli (tıklanır görünsün), üstüne gelince kısa açıklama (data-aciklama,
-         balonda ve ekran okuyucuda), sonda "Nasıl gezilir?" yardım kartı -->
+         balonda ve ekran okuyucuda), sonda "Nasıl gezilir?" yardım kartı.
+         4 Aralık (NUS): yardım düğmesi yalnız "?" iken ne yaptığı anlaşılmıyordu, artık yazılı ("Yardım") -->
     <nav id="alt-bar" class="alt-bar" aria-label="Valizde ilerleme">
       <ol class="asamalar">
         <li><button type="button" data-asama="0" data-aciklama="karşılama" aria-current="step">Giriş</button></li>
@@ -82,7 +83,7 @@
         <li><button type="button" data-asama="3" data-aciklama="sayfalar ve işler">İçeri</button></li>
       </ol>
       <span class="alt-ayrac" aria-hidden="true"></span>
-      <button id="yardim-dugme" class="yardim-dugme" type="button" aria-label="Nasıl gezilir?" aria-expanded="false" aria-controls="yardim">?</button>
+      <button id="yardim-dugme" class="yardim-dugme" type="button" aria-expanded="false" aria-controls="yardim"><span class="yardim-isaret" aria-hidden="true">?</span>Yardım</button>
     </nav>
 
     <section id="yardim" class="yardim gizli" aria-labelledby="yardim-baslik" tabindex="-1">
