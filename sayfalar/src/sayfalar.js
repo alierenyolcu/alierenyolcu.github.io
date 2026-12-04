@@ -41,7 +41,20 @@ const IKON = {
   kapat: cizgi('M5 5l10 10M15 5 5 15'),
   oynat: '<svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><path d="M6 3.6v12.8L16.4 10z" fill="currentColor"/></svg>',
   valiz: '<svg class="ikon" viewBox="0 0 24 22" aria-hidden="true"><path d="M8.6 5V3.4A1.4 1.4 0 0 1 10 2h4a1.4 1.4 0 0 1 1.4 1.4V5" fill="none" stroke="currentColor" stroke-width="1.7"/><rect x="2" y="5" width="20" height="15.5" rx="2.6" fill="currentColor"/><path d="M7.6 5v15.5M16.4 5v15.5" stroke="#ede4d3" stroke-opacity=".6" stroke-width="1.3"/></svg>',
+  menu: cizgi('M3 5.5h14M3 10h14M3 14.5h14'),
+  izgara: '<svg class="ikon" viewBox="0 0 20 20" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="3" width="5.5" height="5.5" rx="1"/><rect x="3" y="11.5" width="5.5" height="5.5" rx="1"/><rect x="11.5" y="11.5" width="5.5" height="5.5" rx="1"/></g></svg>',
+  buyut: cizgi('M8.5 3.2a5.3 5.3 0 1 1 0 10.6 5.3 5.3 0 0 1 0-10.6zM12.4 12.4l4.3 4.3M8.5 6.3v4.4M6.3 8.5h4.4'),
 };
+
+// Rota çubuğunda ve kısa yerlerde bölüm kodu yerine kelime; tam adı (k.ad) üstüne gelince ve bölüm başında
+const KISA_AD = { '01': 'Marka', '02': 'Web', '03': 'Yayın', '04': 'Reklam', '05': 'Video' };
+const kisaAd = k => KISA_AD[k.no] || k.kod;
+const BUYUK = s => s.toLocaleUpperCase('tr');
+// Akışta büyük durak olan işler; bölümün diğer işleri bölüm sonunda "Bu bölümde ayrıca" kartlarında durur
+const ONE_CIKAN = new Set(['1.1', '1.2', '1.4', '2.1', '2.2', '3.1', '3.2', '4.1', '4.2', '5.1', '5.3', '5.4']);
+// Video bölümünde filmin afişi üstünde oynayan kısa, sessiz döngü (medya/dongu, ffmpeg ile 6 sn; medya/video dışında, çünkü web yayını medya/video/ altını ayrıca sıkıştırıp yalnız üst düzey mp4leri kopyalar)
+const DONGULU = new Set(['fabrika_tanitim_filmi', 'sanse_reklam', 'burger_king_reklam', 'loser_sarki_animasyonu']);
+const filmMi = i => Boolean(i.video || i.parcalar?.some(p => p.video));
 
 // Etiket koçanındaki barkod: koddan türeyen, hep aynı çizgiler
 function barkod(kod) {
@@ -93,7 +106,7 @@ function figur(m, o = {}) {
   const altyazi = o.altyazi ?? (m.yazi ? esc(m.yazi) : '');
   const ic = resim(m, o);
   const ust = tur === 'ekran'
-    ? `<span class="tarayici-ust" aria-hidden="true"><i></i><i></i><i></i><span class="tarayici-adres">${esc(o.adres || '')}</span></span>` : '';
+    ? `<span class="tarayici-ust" aria-hidden="true"><i></i><i></i><i></i><span class="tarayici-adres" data-adres="${esc(o.adres || '')}"></span></span>` : '';
   const etiket = m.yazi || o.ad || 'Görsel';
   return `<figure class="g g-${tur}"${o.attr ? ' ' + o.attr : ''}>` +
     `<button type="button" class="g-cerceve" data-buyut="${m.b}" data-yazi="${esc(etiket)}" aria-label="Büyüt: ${esc(etiket)}">${ust}${ic}</button>` +
@@ -104,26 +117,33 @@ function figur(m, o = {}) {
 const izHtml = iz => iz.map((p, n) => (n ? '<span class="ayrac" aria-hidden="true">/</span>' : '') +
   (p.adres ? `<a href="${p.adres}">${esc(p.ad)}</a>` : `<span class="son">${esc(p.ad)}</span>`)).join('');
 
-function ustSerit(iz, akis) {
+// Solda valiz simgeli ad: logo gibi ana sayfaya, 3B valize döner. Sağda Tüm işler, Hakkımda, İletişim; dar ekranda Menü.
+// İş sayfasında "Geri" gelinen yere döner (akıştaki durak ya da Tüm işler).
+function ustSerit(iz, geri) {
+  const simdi = location.hash.split('/')[1] || '';
+  const menu = [['#/isler', 'Tüm işler', simdi === 'isler'], ['#/akis', 'Hakkımda', false], [akisAdres('varis'), 'İletişim', false]];
   document.getElementById('ust').innerHTML =
-    `<a class="ust-ad" href="#/akis"><b>ALİ EREN YOLCU</b><span>PORTFOLYO · 2026</span></a>` +
+    `<a class="ust-ad" href="${VALIZ}" data-valiz title="Valize dön: 3B ana sayfa">${IKON.valiz}<b>ALİ EREN YOLCU</b><span>PORTFOLYO · 2026</span><span class="gorunmez"> · valize, ana sayfaya dön</span></a>` +
     `<nav class="ust-iz" aria-label="Bulunduğunuz yer">${izHtml(iz)}</nav>` +
-    `<div class="ust-sag">${akis ? `<a class="ust-akis" href="${akis}" aria-label="Akışa dön">${IKON.geri}<span class="uzun">Akışa dön</span><span class="kisa">Akış</span></a>` : ''}` +
-    `<a class="ust-iletisim" href="${akisAdres('varis')}">İletişim</a>` +
-    `<a class="ust-don" href="${VALIZ}" data-valiz aria-label="Valize dön">${IKON.valiz}<span class="uzun">Valize dön</span><span class="kisa">Valiz</span></a></div>`;
+    `<div class="ust-sag">${geri ? `<a class="ust-geri" href="${geri.adres}" aria-label="${esc(geri.ad)}">${IKON.geri}<span>Geri</span></a>` : ''}` +
+    `<nav class="ust-menu" aria-label="Ana menü">${menu.map(([a, ad, ak]) => `<a href="${a}"${ak ? ' aria-current="page"' : ''}>${ad}</a>`).join('')}</nav>` +
+    `<button type="button" class="ust-menu-dugme" aria-expanded="false" aria-controls="menu">${IKON.menu}<span>Menü</span></button></div>`;
 }
 
-const DURAKLAR = [{ kod: 'KALKIŞ', ad: 'Kalkış · Hakkımda', adres: '#/akis' }, ...konular.map(k => ({ kod: k.kod, ad: `${k.kod} · ${k.ad}`, adres: akisAdres(k.no) })),
-  { kod: 'VARIŞ', ad: 'Varış · İletişim', adres: akisAdres('varis') }];
+const DURAKLAR = [{ etiket: 'Hakkımda', ad: 'Kalkış · Hakkımda', adres: '#/akis' },
+  ...konular.map(k => ({ etiket: kisaAd(k), ad: `${k.no} · ${k.ad}`, adres: akisAdres(k.no) })),
+  { etiket: 'İletişim', ad: 'Varış · İletişim', adres: akisAdres('varis') }];
 let oncekiKonum = -1;
+// konum: 0 Hakkımda, 1–5 bölümler, 6 İletişim; -1 hiçbiri (Tüm işler)
 function rota(konum, sayfa) {
   const nav = document.getElementById('rota');
   if (!nav.firstChild) {
     nav.innerHTML = `<div class="rota-kap"><ol class="rota-hat">${DURAKLAR.map(d =>
-      `<li class="durak"><a href="${d.adres}" aria-label="${esc(d.ad)}" data-ad="${esc(d.ad)}"><i></i><span>${d.kod}</span></a></li>`).join('')}</ol>` +
+      `<li class="durak"><a href="${d.adres}" aria-label="${esc(d.ad)}" data-ad="${esc(d.ad)}"><i></i><span>${esc(d.etiket)}</span></a></li>`).join('')}</ol>` +
       `<span class="rota-valiz" aria-hidden="true">${IKON.valiz}</span></div><span class="rota-sayfa"></span>`;
   }
   nav.querySelector('.rota-kap').style.setProperty('--konum', konum);
+  nav.querySelector('.rota-valiz').hidden = konum < 0;
   nav.querySelectorAll('.durak').forEach((li, n) => {
     li.classList.toggle('gecildi', n < konum);
     li.classList.toggle('aktif', n === konum);
@@ -140,22 +160,22 @@ function rota(konum, sayfa) {
 
 // ---------------------------------------------------------------- akış: valizin içi
 // Her durak bir .akis-durak: data-konum rota çubuğundaki yeri, data-adres kaydırınca adres çubuğuna yazılan adres.
-const FIS_DISI = new Set(['ARAÇLAR', 'DANIŞMAN', 'BOYUT']);
-// durakta künyenin kısası: ders ya da tür, kapsam, ekip; yıl en sonda
+// durakta künyenin tek satırı: ders (yoksa tür), ekip, yıl; bagaj fişinin tamamı iş sayfasında
 function durakKunye(i) {
-  const s = i.kunye.filter(([a]) => !FIS_DISI.has(a));
-  return [...s.filter(([a]) => a !== 'YIL'), ...s.filter(([a]) => a === 'YIL')];
+  const al = a => i.kunye.find(([b]) => b === a)?.[1];
+  return [al('DERS') ?? al('TÜR'), al('EKİP'), al('YIL')].filter(Boolean).join(' · ');
 }
+const veIle = d => (d.length > 1 ? `${d.slice(0, -1).join(', ')} ve ${d[d.length - 1]}` : d.join(''));
 // ilk paragrafın en çok iki cümlesi
 const kisaMetin = i => (i.metin[0].match(/[^.!?…]+[.!?…]+[”"’)]*\s*/g) || [i.metin[0]]).slice(0, 2).join('').trim();
 
 function akisGiris() {
   const h = hakkimda;
-  return `<section class="akis-durak akis-giris" id="akis-kalkis" tabindex="-1" data-konum="0" data-adres="#/akis" data-sayfa="HAKKIMDA" aria-labelledby="giris-baslik">
+  return `<section class="akis-durak akis-giris" id="akis-kalkis" tabindex="-1" data-konum="0" data-adres="#/akis" data-sayfa="Hakkımda" aria-labelledby="giris-baslik">
     <p class="akis-yukari kap"><a href="${VALIZ}" data-valiz>${IKON.yukari}<span>VALİZE DÖNMEK İÇİN YUKARI KAYDIRIN</span></a></p>
     <div class="varis kap">
       <div class="varis-metin">
-        <p class="ufak">VALİZİN İÇİ · KALKIŞ · HAKKIMDA</p>
+        <p class="ufak">PORTFOLYO 2026 · HAKKIMDA</p>
         <h1 class="dev-serif" id="giris-baslik">${esc(h.baslik)}</h1>
         ${h.metin.map(p => `<p>${esc(p)}</p>`).join('')}
         <dl class="bilgi">${h.bilgi.map(([a, b]) => `<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl>
@@ -170,27 +190,27 @@ function akisGiris() {
     </div>
     <div class="nasil kap"><div class="nasil-kutu">
       <p class="ufak">NASIL GEZİLİR</p>
-      <p class="nasil-metin">Valizde ${konular.length} bölüm, ${isler.length} durak var: ${konular.map(k => `<b>${k.kod}</b> ${esc(k.ad.toLocaleLowerCase('tr'))}`).join(' · ')}. Her iş bir durak; dersi, kapsamı ve yılı bagaj fişinde yazıyor. Alttaki rota çubuğunda valiz işareti nerede olduğunuzu gösterir; iletişim en sonda, Varış’ta.</p>
-      <a class="nasil-asagi" href="${akisAdres(konular[0].no)}">Aşağı kaydırın ${IKON.asagi}</a>
+      <p class="nasil-metin">Burada ${konular.length} bölümde ${isler.length} iş var: ${veIle(konular.map(k => `<b>${esc(k.ad)}</b>`))}. Her bölümde öne çıkan işler büyük, diğerleri bölümün sonunda küçük kartlarla duruyor. Bir işin bütün görselleri için “İncele”ye, hepsini tek ekranda görmek için “Tüm işler”e basın. Alttaki çubuk bölümler arasında atlatır, üstündeki valiz bulunduğunuz yeri gösterir; iletişim en sonda.</p>
+      <div class="nasil-dugmeler"><a class="nasil-asagi" href="${akisAdres(konular[0].no)}">Aşağı kaydırın ${IKON.asagi}</a><a class="nasil-dizin" href="#/isler">${IKON.izgara} Tüm işler</a></div>
     </div></div>
   </section>`;
 }
 
 function bolumAcilis(k) {
   const liste = k.isler.map(no => `<li><a href="${akisAdres(no)}"><span>${no}</span>${esc(isBul(no).kisa)}</a></li>`).join('');
-  return `<header class="akis-durak akis-acilis kap" id="akis-${k.no}" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(k.no)}" data-sayfa="s. ${k.no}" data-gor>
+  return `<header class="akis-durak akis-acilis kap" id="akis-${k.no}" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(k.no)}" data-sayfa="Bölüm ${k.no}" data-gor>
     <div class="bagaj">
       <div class="bagaj-kocan" aria-hidden="true">
         <span class="ufak">BÖLÜM</span><b class="kocan-no">${k.no}</b><span class="ufak">/ 0${konular.length}</span>
         <span class="delik"></span>${barkod(k.kod + k.no)}<span class="kocan-kod">${k.kod}-${k.no}</span>
       </div>
       <div class="bagaj-govde">
-        <p class="bagaj-serit">BAGAJ ETİKETİ · ALİ EREN YOLCU</p>
+        <p class="bagaj-serit">BAGAJ ETİKETİ<span class="serit-ad"> · ALİ EREN YOLCU</span></p>
         <div class="bagaj-ic">
           <p class="bagaj-italik">${esc(k.italik)}</p>
           <p class="bagaj-slogan">${esc(k.slogan)}</p>
           <h2 class="bagaj-kod" id="bolum-${k.no}"><span aria-hidden="true">${k.kod}</span><span class="gorunmez">Bölüm ${k.no}: ${esc(k.ad)}</span></h2>
-          <div class="bagaj-alt"><span class="ufak">BU BÖLÜMDE · ${k.isler.length} DURAK</span><ol class="bagaj-liste">${liste}</ol></div>
+          <div class="bagaj-alt"><span class="ufak">BU BÖLÜMDE · ${k.isler.length} İŞ</span><ol class="bagaj-liste">${liste}</ol></div>
         </div>
       </div>
       <img class="cikartma" src="medya/cikartma/${k.cikartma}.webp" alt="" aria-hidden="true">
@@ -203,13 +223,13 @@ function durakCift(i) {
   const oranlar = i.parcalar.map(p => (p.video ? p.video.w / p.video.h : p.kapak.w / p.kapak.h));
   const altAlta = oranlar.every(o => o >= 1.2);
   const boy = altAlta ? '(max-width: 960px) 92vw, 640px' : '(max-width: 960px) 46vw, 420px';
-  const pul = `<span class="pul" aria-hidden="true"><b>${i.no}</b><small>${konuBul(i.konu).kod}</small></span>`;
+  const pul = `<span class="pul" aria-hidden="true"><small>İŞ</small><b>${i.no}</b></span>`;
   const ogeler = i.parcalar.map((p, n) => {
     const stil = `style="--oran:${oranlar[n].toFixed(4)}"`;
     const ad = `<span class="cift-ad">${'AB'[n]} · ${esc(p.ad)}</span>`;
     const ilkPul = n === 0 ? pul : '';
     if (p.video) {
-      return `<div class="cift-oge cift-film" ${stil}><div class="perde">${resim(p.kapak, { boy, alt: '' })}` +
+      return `<div class="cift-oge cift-film" ${stil}><div class="perde">${resim(p.kapak, { boy, alt: '' })}${dongu(p.video.src)}` +
         `<button type="button" class="oynat" data-oynat="${p.video.src}" aria-label="${esc(p.ad)}: filmi oynat">${IKON.oynat}<span>OYNAT</span></button>` +
         `<span class="perde-sure">${sure(p.video.sure)}</span></div>${ad}${ilkPul}</div>`;
     }
@@ -229,15 +249,21 @@ function durakVitrin(i) {
     : resim(ana, { boy: '(max-width: 960px) 92vw, 860px', alt: '' });
   const yanHtml = yan.map(m => `<a class="vitrin-kart" href="${isAdres(i.no)}" tabindex="-1" aria-hidden="true">` +
     `${resim(m, { boy: '(max-width: 960px) 46vw, 420px', alt: '' })}<span>${esc(m.yazi)}</span></a>`).join('');
-  return `<section class="akis-durak durak-vitrin" id="akis-${parca(i.no)}-vitrin" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(i.no)}" data-sayfa="s. ${i.no}" aria-labelledby="vitrin-${parca(i.no)}" data-gor>
+  // "İncele" bir üstteki durakta; vitrinde ikinci bir düğme olmasın
+  return `<section class="akis-durak durak-vitrin" id="akis-${parca(i.no)}-vitrin" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(i.no)}" data-sayfa="İş ${i.no}" aria-labelledby="vitrin-${parca(i.no)}" data-gor>
     <div class="vitrin-ic kap">
       <header class="vitrin-bas">
         <div><p class="ufak">${i.no} · ${esc(i.kisa)} · VİTRİN</p><h3 class="vitrin-baslik" id="vitrin-${parca(i.no)}">${esc(i.vitrin_baslik || i.ad)}</h3></div>
-        <a class="durak-incele" href="${isAdres(i.no)}">İncele<span class="gorunmez">: ${esc(i.ad)}</span> ${IKON.ok}</a>
       </header>
       <div class="vitrin-izgara"><figure class="vitrin-ana">${anaHtml}${ana.yazi ? `<figcaption>${esc(ana.yazi)}</figcaption>` : ''}</figure>${yanHtml}</div>
     </div>
   </section>`;
+}
+
+// Filmin afişi üstünde kısa, sessiz döngü (yalnız DONGULU filmler); "Oynat" tam filmi sesli açar
+function dongu(src) {
+  const ad = src.split('/').pop().replace(/\.mp4$/, '');
+  return DONGULU.has(ad) ? `<video class="perde-dongu" src="medya/dongu/${ad}.mp4" muted loop playsinline preload="none" data-dongu aria-hidden="true" tabindex="-1"></video>` : '';
 }
 
 // Durağın görseli: kartpostal; site işlerinde tarayıcı penceresi; filmlerde afiş ve oynat düğmesi
@@ -245,10 +271,10 @@ function durakMedya(i) {
   if (i.parcalar) return durakCift(i);
   const m = i.kapak;
   const boy = '(max-width: 960px) 92vw, 800px';
-  const pul = `<span class="pul" aria-hidden="true"><b>${i.no}</b><small>${konuBul(i.konu).kod}</small></span>`;
+  const pul = `<span class="pul" aria-hidden="true"><small>İŞ</small><b>${i.no}</b></span>`;
   if (i.video) {
     const v = i.video;
-    return `<div class="durak-medya durak-film" style="--oran:${(v.w / v.h).toFixed(4)}"><div class="perde">${resim(m, { boy, alt: '' })}` +
+    return `<div class="durak-medya durak-film" style="--oran:${(v.w / v.h).toFixed(4)}"><div class="perde">${resim(m, { boy, alt: '' })}${dongu(v.src)}` +
       `<button type="button" class="oynat" data-oynat="${v.src}" aria-label="${esc(i.ad)}: filmi oynat">${IKON.oynat}<span>OYNAT</span></button>` +
       `<span class="perde-sure">${sure(v.sure)}</span></div>${pul}</div>`;
   }
@@ -256,39 +282,49 @@ function durakMedya(i) {
   const bag = `href="${isAdres(i.no)}" tabindex="-1" aria-hidden="true"`;
   if (m.tur === 'ekran') {
     return `<a class="durak-medya durak-ekran" ${bag}><span class="durak-pencere"><span class="tarayici-ust"><i></i><i></i><i></i>` +
-      `<span class="tarayici-adres">${esc(tarayiciAdresi(i))}</span></span>${resim(m, { boy, alt: '' })}</span>${pul}</a>`;
+      `<span class="tarayici-adres" data-adres="${esc(tarayiciAdresi(i))}"></span></span>${resim(m, { boy, alt: '' })}</span>${pul}</a>`;
   }
   return `<a class="durak-medya durak-kartpostal" ${bag} style="--oran:${(m.w / m.h).toFixed(4)}">${resim(m, { boy, alt: '' })}${pul}</a>`;
 }
 
-function durak(i, n, adet) {
-  const k = konuBul(i.konu);
+function durak(i, n, k) {
   const id = parca(i.no);
-  const kunye = durakKunye(i).map(([a, b]) => `<div><dt>${esc(a)}</dt><dd>${esc(b)}</dd></div>`).join('');
-  return `<article class="akis-durak durak-is${n % 2 ? ' ters' : ''}" id="akis-${id}" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(i.no)}" data-sayfa="s. ${i.no}" aria-labelledby="durak-${id}" data-gor>
+  return `<article class="akis-durak durak-is${n % 2 ? ' ters' : ''}" id="akis-${id}" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(i.no)}" data-sayfa="İş ${i.no}" aria-labelledby="durak-${id}" data-gor>
     <div class="durak-ic kap">
-      <p class="durak-ust" aria-hidden="true"><span>${k.no} · ${k.kod}<span class="durak-ust-ad"> · ${esc(k.ad)}</span></span><span>DURAK ${n + 1} / ${adet}</span></p>
+      <p class="durak-ust" aria-hidden="true"><span>${k.no} · <span class="durak-ust-ad">${esc(k.ad)}</span><span class="durak-ust-kisa">${esc(kisaAd(k))}</span></span><span>İŞ ${i.no}</span></p>
       ${durakMedya(i)}
       <div class="durak-bilgi">
         <p class="ufak">${esc(i.etiket)}</p>
         <h3 class="durak-baslik" id="durak-${id}">${esc(i.ad)}</h3>
         <p class="durak-slogan">${esc(i.slogan)}</p>
         <p class="durak-metin">${esc(kisaMetin(i))}</p>
-        <div class="durak-fis-sar"><div class="durak-fis"><span class="delik" aria-hidden="true"></span>
-          <div><p class="fis-ust"><span class="ufak">BAGAJ FİŞİ</span><b>${i.no}</b></p><dl class="fis-liste">${kunye}</dl></div>
-        </div></div>
+        <p class="durak-kunye">${esc(durakKunye(i))}</p>
         <a class="durak-incele" href="${isAdres(i.no)}">İncele<span class="gorunmez">: ${esc(i.ad)}</span> ${IKON.ok}</a>
       </div>
     </div>
   </article>`;
 }
 
+// Bölümün öne çıkmayan işleri: bölüm sonunda küçük kartlar. Kartların kimliği durakla aynı (#/akis/1-3 buraya iner).
+function durakAyrica(k, ii) {
+  const kartlar = ii.map(i => `<li class="ayrica-oge" id="akis-${parca(i.no)}" tabindex="-1"><a class="ayrica-kart" href="${isAdres(i.no)}">` +
+    `<span class="ayrica-gorsel${i.kapak.tur === 'ekran' ? ' ekran' : ''}">${resim(i.kapak, { boy: '(max-width: 560px) 46vw, (max-width: 1100px) 30vw, 300px', alt: '' })}` +
+    `${filmMi(i) ? `<span class="ayrica-film">${IKON.oynat}</span>` : ''}</span>` +
+    `<span class="ufak">${i.no} · ${esc(i.etiket.split(' · ')[0])}</span><b>${esc(i.ad)}</b><span class="ayrica-incele">İncele ${IKON.ok}</span></a></li>`).join('');
+  return `<section class="akis-durak durak-ayrica" id="akis-${k.no}-ayrica" tabindex="-1" data-konum="${konular.indexOf(k) + 1}" data-adres="${akisAdres(ii[0].no)}" data-sayfa="Bölüm ${k.no}" aria-labelledby="ayrica-${k.no}" data-gor>
+    <div class="ayrica-ic kap">
+      <header class="ayrica-bas"><p class="ufak">${k.no} · ${esc(BUYUK(k.ad))}</p><h3 class="ayrica-baslik" id="ayrica-${k.no}">Bu bölümde ayrıca</h3></header>
+      <ol class="ayrica-liste">${kartlar}</ol>
+    </div>
+  </section>`;
+}
+
 function akisVaris() {
   const h = hakkimda;
-  return `<section class="akis-durak akis-varis" id="akis-varis" tabindex="-1" data-konum="${konular.length + 1}" data-adres="${akisAdres('varis')}" data-sayfa="SON DURAK" aria-labelledby="varis-baslik" data-gor>
+  return `<section class="akis-durak akis-varis" id="akis-varis" tabindex="-1" data-konum="${konular.length + 1}" data-adres="${akisAdres('varis')}" data-sayfa="İletişim" aria-labelledby="varis-baslik" data-gor>
     <div class="varis-son kap">
       <div class="varis-son-metin">
-        <p class="ufak">VARIŞ · SON DURAK</p>
+        <p class="ufak">İLETİŞİM</p>
         <h2 class="dev-serif" id="varis-baslik">Sizin masanız.</h2>
         <p class="varis-son-alt">İşlerin tamamı Behance’te.</p>
         <a class="varis-behance" href="${h.behance}" target="_blank" rel="noopener">behance.net/alierenyolcu ${IKON.dis}</a>
@@ -308,13 +344,34 @@ function akisVaris() {
   </section>`;
 }
 
+// Her bölüm: bagaj etiketi, öne çıkan işler (durak), kalanlar "Bu bölümde ayrıca". Bütün işleri film olan bölüm koyu sinema zemininde.
 function sayfaAkis() {
   const bolumler = konular.map(k => {
     const ii = k.isler.map(isBul);
-    const duraklar = ii.map((i, n) => durak(i, n, ii.length) + (i.vitrin ? durakVitrin(i) : '')).join('');
-    return `<section class="akis-bolum" aria-labelledby="bolum-${k.no}">${bolumAcilis(k)}${duraklar}</section>`;
+    const one = ii.filter(i => ONE_CIKAN.has(i.no));
+    const diger = ii.filter(i => !ONE_CIKAN.has(i.no));
+    const duraklar = one.map((i, n) => durak(i, n, k) + (i.vitrin ? durakVitrin(i) : '')).join('');
+    const sinemali = ii.every(filmMi);
+    return `<section class="akis-bolum${sinemali ? ' sinema-bolum' : ''}" aria-labelledby="bolum-${k.no}">${bolumAcilis(k)}${duraklar}${diger.length ? durakAyrica(k, diger) : ''}</section>`;
   }).join('');
   return `${akisGiris()}${bolumler}${akisVaris()}`;
+}
+
+// ---------------------------------------------------------------- tüm işler
+function sayfaIsler() {
+  const kart = i => `<li><a class="dizin-kart" href="${isAdres(i.no)}"><span class="dizin-gorsel${i.kapak.tur === 'ekran' ? ' ekran' : ''}">` +
+    `${resim(i.kapak, { boy: '(max-width: 560px) 84px, (max-width: 960px) 24vw, 200px', alt: '' })}${filmMi(i) ? `<span class="dizin-film">${IKON.oynat}</span>` : ''}</span>` +
+    `<span class="dizin-no">${i.no}</span><b>${esc(i.ad)}</b></a></li>`;
+  const bolumler = konular.map(k => `<section class="dizin-bolum" aria-labelledby="dizin-${k.no}">
+      <header class="dizin-bas"><p class="ufak">BÖLÜM ${k.no} · ${k.isler.length} İŞ</p><h2 class="dizin-ad" id="dizin-${k.no}">${esc(k.ad)}</h2>
+        <a class="dizin-akis" href="${akisAdres(k.no)}">Bölümü gez ${IKON.ok}</a></header>
+      <ol class="dizin-liste">${k.isler.map(no => kart(isBul(no))).join('')}</ol>
+    </section>`).join('');
+  return `<div class="dizin kap">
+    <header class="dizin-ust"><p class="ufak">TÜM İŞLER</p><h1 class="dizin-baslik">${isler.length} iş, ${konular.length} bölüm.</h1>
+      <p class="dizin-alt">Bir işe tıklayın; bütün görselleri ve videolarıyla sayfası açılır. Hepsini sırayla, büyük görsellerle gezmek için <a href="#/akis">baştan başlayın</a>.</p></header>
+    ${bolumler}
+  </div>`;
 }
 
 // ---------------------------------------------------------------- iş sayfası
@@ -335,7 +392,7 @@ function sinema(i) {
   return `<section class="sinema${dik ? ' dik' : ''}" style="--afis:url('${tamAdres(i.kapak.k)}')">
     <div class="sinema-ic kap">
       <div>
-        <p class="sinema-ust"><span>#${i.no}</span><span><a href="${akisAdres(k.no)}">${k.no} · ${k.kod}</a> · ${esc(i.etiket)}</span><span>${sure(v.sure)}</span></p>
+        <p class="sinema-ust"><span>#${i.no}</span><span><a href="${akisAdres(k.no)}">${k.no} · ${esc(BUYUK(k.ad))}</a> · ${esc(i.etiket)}</span><span>${sure(v.sure)}</span></p>
         <h1 class="sinema-baslik">${esc(i.ad)}</h1>
         <p class="sinema-slogan">${esc(i.slogan)}</p>
       </div>
@@ -359,7 +416,7 @@ function sinemaCift(i) {
   return `<section class="sinema sinema-cift" style="--afis:url('${tamAdres(i.parcalar[0].kapak.k)}')">
     <div class="sinema-ic kap">
       <div>
-        <p class="sinema-ust"><span>#${i.no}</span><span><a href="${akisAdres(k.no)}">${k.no} · ${k.kod}</a> · ${esc(i.etiket)}</span><span>${i.parcalar.length} FİLM</span></p>
+        <p class="sinema-ust"><span>#${i.no}</span><span><a href="${akisAdres(k.no)}">${k.no} · ${esc(BUYUK(k.ad))}</a> · ${esc(i.etiket)}</span><span>${i.parcalar.length} FİLM</span></p>
         <h1 class="sinema-baslik">${esc(i.ad)}</h1>
         <p class="sinema-slogan">${esc(i.slogan)}</p>
       </div>
@@ -383,10 +440,22 @@ function parcaHtml(i, p, n, filmli) {
     </div>`;
   const gorsel = filmli ? '' : `<div class="parca-gorsel">${figur(p.kapak, { boy: '(max-width: 960px) 100vw, 760px', ad: p.ad, altyazi: '' })}</div>`;
   return `<section class="parca kap${n % 2 ? ' ters' : ''}${filmli ? ' filmli' : ''}" id="parca-${harf.toLowerCase()}" data-belir>${gorsel}${yazi}</section>` +
-    p.bloklar.map(b => blok(b, i)).join('');
+    p.bloklar.map((b, m) => blok(b, i, `parca-${harf.toLowerCase()}-${m}`)).join('');
 }
 
-function blok(b, i) {
+// Başlıktaki "Bu sayfada" düğmeleri bloklara kaydırır (adres çubuğu değişmez; # adresleri sayfa yönlendirmesine ait)
+const basHarf = s => s.toLocaleLowerCase('tr').replace(/^./, c => c.toLocaleUpperCase('tr'));
+function sayfaHaritasi(i) {
+  const hedefler = i.parcalar
+    ? i.parcalar.map((p, n) => [`parca-${'ab'[n]}`, `${'AB'[n]} · ${p.ad}`])
+    : i.bloklar.map((b, n) => [`blok-${n}`, b.ust && basHarf(b.ust)]).filter(([, ad]) => ad);
+  const dugmeler = hedefler.length > 1
+    ? `<span class="ufak">BU SAYFADA</span><span class="harita-liste">${hedefler.map(([id, ad]) => `<button type="button" data-hedef="${id}">${esc(ad)}</button>`).join('')}</span>` : '';
+  return `<nav class="sayfa-harita kap" aria-label="Bu sayfada">${dugmeler}` +
+    `<span class="harita-ipucu">${IKON.buyut}<span class="dokun">Görsele dokunun, büyüsün</span><span class="tikla">Büyütmek için görsele tıklayın</span></span></nav>`;
+}
+
+function blok(b, i, id) {
   const bas = (b.ust || b.baslik || b.metin)
     ? `<header class="blok-bas">${b.ust ? `<p class="ufak">${esc(b.ust)}</p>` : ''}${b.baslik ? `<h2 class="blok-baslik">${esc(b.baslik)}</h2>` : ''}${b.metin ? `<p class="blok-metin">${esc(b.metin)}</p>` : ''}</header>` : '';
   const yazi = b.yazi ? `<p class="blok-yazi">${esc(b.yazi)}</p>` : '';
@@ -421,10 +490,10 @@ function blok(b, i) {
     case 'metin-sol':
     case 'metin-sag': {
       const s = b.medya.length > 1 && b.medya[0].tur !== 'ekran' ? 2 : 1;
-      return `<section class="blok blok-${b.duzen} kap" data-belir><div class="blok-ic">${bas}<div>${sutunlu(s, '(max-width: 960px) 100vw, 860px')}${yazi}</div></div></section>`;
+      return `<section class="blok blok-${b.duzen} kap" id="${id}" data-belir><div class="blok-ic">${bas}<div>${sutunlu(s, '(max-width: 960px) 100vw, 860px')}${yazi}</div></div></section>`;
     }
   }
-  return `<section class="blok blok-${b.duzen} kap" data-belir>${bas}${govde}${yazi}</section>`;
+  return `<section class="blok blok-${b.duzen} kap" id="${id}" data-belir>${bas}${govde}${yazi}</section>`;
 }
 
 function sayfaIs(no) {
@@ -435,7 +504,7 @@ function sayfaIs(no) {
   const cift = Boolean(i.parcalar);
   const filmli = cift && i.parcalar.every(p => p.video);
   const bas = filmli ? sinemaCift(i) : i.video ? sinema(i)
-    : `<header class="is-bas kap"><p class="ufak"><a href="${akisAdres(k.no)}">${k.no} · ${k.kod}</a> · ${esc(i.etiket)}</p>
+    : `<header class="is-bas kap"><p class="ufak"><a href="${akisAdres(k.no)}">${k.no} · ${esc(BUYUK(k.ad))}</a> · ${esc(i.etiket)}</p>
         <h1 class="is-baslik">${esc(i.ad)}</h1><p class="is-slogan">${esc(i.slogan)}</p>
         ${i.link ? `<a class="is-link" href="${i.link[1]}" target="_blank" rel="noopener">${esc(i.link[0])} ${IKON.dis}</a>` : ''}
       </header>${cift ? '' : kapakAlani(i)}`;
@@ -450,19 +519,20 @@ function sayfaIs(no) {
   const baglar = (i.baglar || []).length
     ? `<section class="baglar kap" data-belir><p class="ufak">BU PROJENİN DİĞER PARÇALARI</p><div class="bag-liste">${i.baglar.map(n => {
         const b = isBul(n);
-        return `<a class="bag" href="${isAdres(n)}">${resim(b.kapak, { boy: '112px', alt: '' })}<span><span class="ufak">${n} · ${konuBul(b.konu).kod}</span><b>${esc(b.ad)}</b></span>${IKON.ok}</a>`;
+        return `<a class="bag" href="${isAdres(n)}">${resim(b.kapak, { boy: '112px', alt: '' })}<span><span class="ufak">${n} · ${esc(BUYUK(kisaAd(konuBul(b.konu))))}</span><b>${esc(b.ad)}</b></span>${IKON.ok}</a>`;
       }).join('')}</div></section>` : '';
   const once = isler[i.sira - 1];
   const sonra = isler[i.sira + 1];
-  const kodEk = j => (j.konu !== i.konu ? ` · ${konuBul(j.konu).kod}` : '');
+  const kodEk = j => (j.konu !== i.konu ? ` · ${esc(BUYUK(kisaAd(konuBul(j.konu))))}` : '');
   const gecis = `<nav class="gecis kap" aria-label="İşler arasında geçiş">
       ${once ? `<a class="once" href="${isAdres(once.no)}"><span class="ufak">${IKON.geri} ÖNCEKİ · ${once.no}${kodEk(once)}</span><span class="gecis-ad">${esc(once.ad)}</span></a>`
-             : `<a class="once" href="#/akis"><span class="ufak">${IKON.geri} KALKIŞ</span><span class="gecis-ad">Hakkımda</span></a>`}
+             : `<a class="once" href="#/akis"><span class="ufak">${IKON.geri} ÖNCEKİ</span><span class="gecis-ad">Hakkımda</span></a>`}
       ${sonra ? `<a class="sonra" href="${isAdres(sonra.no)}"><span class="ufak">SONRAKİ · ${sonra.no}${kodEk(sonra)} ${IKON.ok}</span><span class="gecis-ad">${esc(sonra.ad)}</span></a>`
-              : `<a class="sonra" href="${akisAdres('varis')}"><span class="ufak">SON DURAK ${IKON.ok}</span><span class="gecis-ad">Varış</span></a>`}
+              : `<a class="sonra" href="${akisAdres('varis')}"><span class="ufak">SONRAKİ ${IKON.ok}</span><span class="gecis-ad">İletişim</span></a>`}
     </nav>
-    <div class="gecis-bolum kap"><a href="${akisAdres(i.no)}">${IKON.ok} Akışa dön · ${i.no}</a></div>`;
-  return `${bas}<section class="is-metin kap" data-belir>${fis}${govde}</section>${parcalar}${i.bloklar.map(b => blok(b, i)).join('')}${baglar}${gecis}`;
+    <div class="gecis-bolum kap"><a href="${akisAdres(i.no)}">${IKON.ok} Bölüme dön · ${esc(kisaAd(k))}</a><a href="#/isler">${IKON.izgara} Tüm işler</a></div>`;
+  return `${bas}<section class="is-metin kap" data-belir>${fis}${govde}</section>${sayfaHaritasi(i)}${parcalar}` +
+    `${i.bloklar.map((b, n) => blok(b, i, `blok-${n}`)).join('')}${baglar}${gecis}`;
 }
 
 // ---------------------------------------------------------------- yönlendirme
@@ -472,9 +542,9 @@ let akisCizili = false;   // main'de şu an akış mı var
 let aktifDurak = null;
 let etkilesim = 0;        // kullanıcı kaydırdı ya da bir tuşa bastı mı (yazılar yüklenince hedefe yeniden oturmak için)
 
-function sayfaCiz({ html, baslik, konum, sayfa, iz, akis }) {
+function sayfaCiz({ html, baslik, konum, sayfa, iz, geri }) {
   document.title = baslik;
-  ustSerit(iz, akis);
+  ustSerit(iz, geri);
   rota(konum, sayfa);
   main.innerHTML = html;
   main.classList.remove('sayfa-gir'); void main.offsetWidth; main.classList.add('sayfa-gir');
@@ -483,16 +553,27 @@ function sayfaCiz({ html, baslik, konum, sayfa, iz, akis }) {
   gozle();
 }
 
+// İş sayfasındaki "Geri" nereye döner: Tüm işler'den gelindiyse oraya, yoksa akışta işin yerine (iş → iş geçişte korunur)
+let geriKaynak = 'akis';
 function yonlendir() {
   const [tur, arg = ''] = location.hash.replace(/^#\/?/, '').split('/');
-  if (tur === 'akis') { akisAc(arg); return; }
+  menuKapat();
+  if (tur === 'akis') { geriKaynak = 'akis'; akisAc(arg); return; }
+  if (tur === 'isler') {
+    geriKaynak = 'isler';
+    akisKapat();
+    sayfaCiz({ html: sayfaIsler(), baslik: 'Tüm işler · Ali Eren Yolcu', konum: -1, sayfa: 'Tüm işler', iz: [{ ad: 'PORTFOLYO' }, { ad: 'TÜM İŞLER' }] });
+    window.scrollTo(0, 0);
+    return;
+  }
   const i = tur === 'is' && isBul(arg.replace('-', '.'));
   if (i) {
     akisKapat();
     const k = konuBul(i.konu);
+    const geri = geriKaynak === 'isler' ? { adres: '#/isler', ad: 'Geri: tüm işler' } : { adres: akisAdres(i.no), ad: 'Geri: bölümde bu iş' };
     sayfaCiz({
-      html: sayfaIs(i.no), baslik: `${i.ad} · Ali Eren Yolcu`, konum: konular.indexOf(k) + 1, sayfa: `s. ${i.no}`,
-      iz: [{ ad: `${k.no} ${k.kod}`, adres: akisAdres(k.no) }, { ad: `${i.no} ${i.kisa}` }], akis: akisAdres(i.no),
+      html: sayfaIs(i.no), baslik: `${i.ad} · Ali Eren Yolcu`, konum: konular.indexOf(k) + 1, sayfa: `İş ${i.no}`,
+      iz: [{ ad: k.ad, adres: akisAdres(k.no) }, { ad: `${i.no} ${i.kisa}` }], geri,
     });
     window.scrollTo(0, 0);
     return;
@@ -501,9 +582,9 @@ function yonlendir() {
   location.replace(tur === 'konu' && konuBul(arg) ? akisAdres(arg) : tur === 'varis' ? akisAdres('varis') : '#/akis');
 }
 
-const izAkis = konum => konum === 0 ? [{ ad: 'VALİZİN İÇİ' }, { ad: 'HAKKIMDA' }]
-  : konum > konular.length ? [{ ad: 'VALİZİN İÇİ' }, { ad: 'VARIŞ' }]
-  : [{ ad: `${konular[konum - 1].no} ${konular[konum - 1].kod}` }, { ad: konular[konum - 1].ad }];
+const izAkis = konum => konum === 0 ? [{ ad: 'PORTFOLYO' }, { ad: 'HAKKIMDA' }]
+  : konum > konular.length ? [{ ad: 'PORTFOLYO' }, { ad: 'İLETİŞİM' }]
+  : [{ ad: `BÖLÜM ${konular[konum - 1].no}` }, { ad: konular[konum - 1].ad }];
 
 function akisAc(arg) {
   if (akisCizili) { hedefeGit(arg, true); return; }
@@ -527,12 +608,14 @@ function akisKapat() {
 }
 
 function hedefeGit(arg, yumusak) {
-  const el = arg && document.getElementById(`akis-${parca(arg)}`);
+  const el = arg ? document.getElementById(`akis-${parca(arg)}`) : null;
+  // "Bu bölümde ayrıca" kartına gelen adres kartların bulunduğu durağa kaydırır
+  const durakEl = el?.closest('.akis-durak') || el;
   const behavior = yumusak && !STATIK && !AZ_HAREKET ? 'smooth' : 'auto';
-  if (el && el.id !== 'akis-kalkis') el.scrollIntoView({ block: 'start', behavior });
+  if (durakEl && durakEl.id !== 'akis-kalkis') durakEl.scrollIntoView({ block: 'start', behavior });
   else window.scrollTo({ top: 0, behavior });
-  const hedef = el || main.querySelector('.akis-giris');
-  if (yumusak) hedef?.focus({ preventScroll: true });
+  const hedef = durakEl || main.querySelector('.akis-giris');
+  if (yumusak) (el || hedef)?.focus({ preventScroll: true });
   // yumuşak kaydırmada etkin durağı gözcü günceller; anlık atlamada hemen güncelle
   if (behavior === 'auto') durakSec(hedef);
 }
@@ -570,8 +653,10 @@ const videoGozcu = new IntersectionObserver(es => es.forEach(e => {
 // elle oynatılan film ekrandan çıkınca dursun
 const durGozcu = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) e.target.pause(); }), { threshold: 0.15 });
 
+// sessiz döngüler: hareketi azalt ya da veri tasarrufu açıksa oynamaz, afiş kalır
+const DONGU_OYNAR = !AZ_HAREKET && !navigator.connection?.saveData;
 function gozle() {
-  main.querySelectorAll('video[data-dongu]').forEach(v => videoGozcu.observe(v));
+  if (DONGU_OYNAR) main.querySelectorAll('video[data-dongu]').forEach(v => videoGozcu.observe(v));
   if (STATIK) { main.querySelectorAll('[data-gor]').forEach(el => el.classList.add('gorundu')); return; }
   belirGozcu?.disconnect();
   belirGozcu = new IntersectionObserver(es => es.forEach(e => {
@@ -639,12 +724,25 @@ addEventListener('touchend', e => {
   if (dy >= ESIK_DOKUN && tepede()) { cekGoster(1); valizeDon(); } else cekGoster(0);
 }, { passive: true });
 
+// uzun sayfalarda sağ altta "Başa dön": bir buçuk ekran aşağı inince görünür
+const basa = document.createElement('button');
+basa.type = 'button';
+basa.className = 'basa';
+basa.setAttribute('aria-label', 'Sayfanın başına dön');
+basa.innerHTML = `${IKON.yukari}<span>Başa dön</span>`;
+document.body.appendChild(basa);
+basa.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: STATIK || AZ_HAREKET ? 'auto' : 'smooth' });
+  main.focus({ preventScroll: true });
+});
+
 let kaydirIstek = 0;
 addEventListener('scroll', () => {
   if (kaydirIstek) return;
   kaydirIstek = requestAnimationFrame(() => {
     kaydirIstek = 0;
     if (window.scrollY > 0 && cekMiktar) cekSifirla();
+    basa.classList.toggle('gorunur', window.scrollY > innerHeight * 1.5);
   });
 }, { passive: true });
 ['wheel', 'touchstart', 'keydown', 'mousedown'].forEach(t => addEventListener(t, () => { etkilesim++; }, { passive: true }));
@@ -668,11 +766,36 @@ document.addEventListener('click', e => {
 const buyutec = document.getElementById('buyutec');
 let liste = [], sira = 0;
 
+// Büyüteçte görsele dokununca 2,5 kat yakınlaşır, dokunulan yer ortaya gelir; parmakla ya da tekerle gezilir
+const sahne = buyutec.querySelector('.buyutec-sahne');
+buyutec.querySelector('.buyutec-alt').insertAdjacentHTML('beforeend', '<p class="buyutec-ipucu" aria-live="polite"></p>');
+const ipucu = buyutec.querySelector('.buyutec-ipucu');
+function yakinlik(acik, e) {
+  const img = sahne.querySelector('img');
+  if (acik) {
+    const r = img.getBoundingClientRect();
+    const ox = e ? (e.clientX - r.left) / r.width : 0.5, oy = e ? (e.clientY - r.top) / r.height : 0.5;
+    img.style.width = `${Math.round(r.width * 2.5)}px`;
+    buyutec.classList.add('yakin');
+    sahne.scrollLeft = ox * sahne.scrollWidth - sahne.clientWidth / 2;
+    sahne.scrollTop = oy * sahne.scrollHeight - sahne.clientHeight / 2;
+  } else {
+    img.style.width = '';
+    buyutec.classList.remove('yakin');
+  }
+  ipucu.textContent = acik ? 'Uzaklaştırmak için görsele dokunun' : 'Yakınlaştırmak için görsele dokunun';
+}
+sahne.addEventListener('click', e => { if (e.target.tagName === 'IMG') yakinlik(!buyutec.classList.contains('yakin'), e); });
+
 function buyutecGoster() {
+  yakinlik(false);
   const b = liste[sira];
   const img = buyutec.querySelector('img');
   img.src = b.dataset.buyut;
   img.alt = b.dataset.yazi || '';
+  // saydam logolar koyu perdede kaybolmasın: görsel sayfadaki çerçevesinin zemininde açılır
+  const zemin = [b.querySelector('img'), b].map(el => el && getComputedStyle(el).backgroundColor).find(c => c && c !== 'rgba(0, 0, 0, 0)' && c !== 'transparent');
+  img.style.backgroundColor = zemin || '';
   buyutec.querySelector('.buyutec-yazi').textContent = b.dataset.yazi || '';
   buyutec.querySelector('.buyutec-sayac').textContent = `${sira + 1} / ${liste.length}`;
 }
@@ -692,12 +815,17 @@ function buyutecKapat() {
 const kaydir = d => { sira = (sira + d + liste.length) % liste.length; buyutecGoster(); };
 
 main.addEventListener('click', e => {
+  const hedef = e.target.closest('[data-hedef]');
+  if (hedef) {
+    document.getElementById(hedef.dataset.hedef)?.scrollIntoView({ block: 'start', behavior: STATIK || AZ_HAREKET ? 'auto' : 'smooth' });
+    return;
+  }
   const oynat = e.target.closest('[data-oynat]');
   if (oynat) {
     const perde = oynat.closest('.perde');
     const v = document.createElement('video');
     Object.assign(v, { src: oynat.dataset.oynat, controls: true, autoplay: true, playsInline: true });
-    perde.querySelectorAll('img, .oynat, .perde-sure').forEach(x => x.remove());
+    perde.querySelectorAll('img, video, .oynat, .perde-sure').forEach(x => x.remove());
     perde.appendChild(v);
     v.play().catch(() => {});
     v.focus();
@@ -723,6 +851,47 @@ buyutec.querySelector('.kapat').insertAdjacentHTML('beforeend', IKON.kapat);
 buyutec.querySelector('.onceki').insertAdjacentHTML('afterbegin', IKON.geri);
 buyutec.querySelector('.sonraki').insertAdjacentHTML('beforeend', IKON.ok);
 document.querySelector('.atla').addEventListener('click', () => main.focus());
+
+// ---------------------------------------------------------------- menü: dar ekranda üst şeritteki "Menü" sağdan açılır
+const menu = document.createElement('div');
+menu.id = 'menu';
+menu.className = 'menu';
+menu.hidden = true;
+menu.setAttribute('role', 'dialog');
+menu.setAttribute('aria-modal', 'true');
+menu.setAttribute('aria-label', 'Menü');
+menu.innerHTML = `<div class="menu-ic">
+    <div class="menu-ust"><span class="ufak">MENÜ</span><button type="button" class="menu-kapat">Kapat ${IKON.kapat}</button></div>
+    <nav class="menu-liste" aria-label="Sayfalar">
+      <a class="menu-buyuk" href="#/isler">${IKON.izgara}<span>Tüm işler</span><small>${isler.length} iş</small></a>
+      <a class="menu-buyuk" href="#/akis"><span>Hakkımda</span></a>
+      <p class="ufak">BÖLÜMLER</p>
+      <ol>${konular.map(k => `<li><a href="${akisAdres(k.no)}"><b>${k.no}</b><span>${esc(k.ad)}</span><small>${k.isler.length} iş</small></a></li>`).join('')}</ol>
+      <a class="menu-buyuk" href="${akisAdres('varis')}"><span>İletişim</span></a>
+      <a class="menu-valiz" href="${VALIZ}" data-valiz>${IKON.valiz}<span>Valize dön</span><small>3B ana sayfa</small></a>
+    </nav>
+  </div>`;
+document.body.appendChild(menu);
+const menuDugmesi = () => document.querySelector('.ust-menu-dugme');
+function menuAc() {
+  menu.hidden = false;
+  kok.classList.add('kilitli');
+  menuDugmesi()?.setAttribute('aria-expanded', 'true');
+  menu.querySelector('.menu-kapat').focus();
+}
+function menuKapat(odakla) {
+  if (menu.hidden) return;
+  menu.hidden = true;
+  if (buyutec.hidden) kok.classList.remove('kilitli');
+  menuDugmesi()?.setAttribute('aria-expanded', 'false');
+  if (odakla) menuDugmesi()?.focus();
+}
+document.getElementById('ust').addEventListener('click', e => { if (e.target.closest('.ust-menu-dugme')) menuAc(); });
+menu.addEventListener('click', e => {
+  if (e.target === menu || e.target.closest('.menu-kapat')) menuKapat(true);
+  else if (e.target.closest('a')) menuKapat();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape' && !menu.hidden) menuKapat(true); });
 
 window.addEventListener('hashchange', yonlendir);
 yonlendir();
