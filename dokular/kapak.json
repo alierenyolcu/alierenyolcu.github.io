@@ -25,58 +25,28 @@
   },
   "cikartmalar": [
     {
-      "ad": "atak",
-      "no": "01",
-      "konu": "Marka ve Ambalaj",
-      "x0": 302,
-      "y0": 837,
-      "x1": 901,
-      "y1": 1435
-    },
-    {
-      "ad": "fa",
-      "no": "01",
-      "konu": "Marka ve Ambalaj",
-      "x0": 1095,
-      "y0": 925,
-      "x1": 1781,
-      "y1": 1427
-    },
-    {
-      "ad": "web",
-      "no": "02",
-      "konu": "Web ve Arayüz",
-      "x0": 1892,
-      "y0": 1178,
-      "x1": 2362,
-      "y1": 1515
-    },
-    {
-      "ad": "animasyon",
-      "no": "05",
-      "konu": "Video ve Hareketli Grafik",
-      "x0": 250,
-      "y0": 1694,
-      "x1": 755,
-      "y1": 1957
+      "ad": "istanbul",
+      "no": "03",
+      "konu": "Tipografi, İllüstrasyon ve Yayın",
+      "merkez": [
+        775.8,
+        1629.1
+      ],
+      "gen": 896.0,
+      "yuk": 577.7,
+      "aci": 22.4
     },
     {
       "ad": "kurgu",
       "no": "05",
       "konu": "Video ve Hareketli Grafik",
-      "x0": 1371,
-      "y0": 1697,
-      "x1": 1868,
-      "y1": 1975
-    },
-    {
-      "ad": "urban",
-      "no": "04",
-      "konu": "Reklam ve Afiş",
-      "x0": 2409,
-      "y0": 1559,
-      "x1": 2786,
-      "y1": 2049
+      "merkez": [
+        2416.2,
+        1746.3
+      ],
+      "gen": 663.6,
+      "yuk": 336.0,
+      "aci": -17.8
     }
   ],
   "etiket": {
@@ -96,5 +66,28 @@
       2651.3,
       499.7
     ]
-  }
+  },
+  "arka_cikartmalar": [
+    {
+      "ad": "web",
+      "merkez": [
+        748.5,
+        1842.2
+      ],
+      "gen": 618.2,
+      "yuk": 408.4,
+      "aci": 29.3
+    },
+    {
+      "ad": "animasyon",
+      "merkez": [
+        2450.5,
+        1833.1
+      ],
+      "gen": 678.8,
+      "yuk": 311.8,
+      "aci": -47.9
+    }
+  ],
+  "cikartma_kaynak": "Basılı kitabın fotoğrafları (7 Aralık 2026); görseller baski/cikartma"
 }
