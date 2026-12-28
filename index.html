@@ -20,8 +20,8 @@
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="Havalimanı terminalinde, çıkartmalı kahverengi valizinin yanında duran 3B Ali Eren Yolcu karakteri" />
     <meta name="twitter:card" content="summary_large_image" />
-    <script type="module" crossorigin src="/assets/index-0w9nRUNl.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-BbpuAnnw.css">
+    <script type="module" crossorigin src="/assets/index-MMSPzYe8.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-D45gs7y0.css">
   </head>
   <body>
     <div id="sahne" aria-hidden="true"></div>
@@ -71,15 +71,22 @@
     <div id="katman-kart" class="katman gizli" aria-label="Valizin içindeki kartpostallar"></div>
     <div id="balon" class="balon gizli" role="tooltip"></div>
 
-    <!-- Valizden çıkan nesne (28 Aralık): Çimen kartpostalına dokununca 1 L süt kutusu valizden çıkar.
-         nesne-alan kutuyu çevirmek için sürüklemeyi alır; pano kutunun adını ve iki düğmeyi taşır (src/kutu.js) -->
+    <!-- Valizden çıkan nesneler (28 Aralık): Çimen kartpostalına dokununca 1 L süt kutusu, 03 numaralı karta
+         dokununca Tola menüsü valizden çıkar. nesne-alan sürüklemeyi alır (kutuyu çevirir, menünün sayfasını
+         çevirir); pano nesnenin adını ve düğmeleri taşır, oklar yalnız menüde görünür (src/nesne.js) -->
     <div id="nesne-alan" class="nesne-alan gizli" aria-hidden="true"></div>
     <section id="nesne" class="nesne gizli" role="dialog" aria-labelledby="nesne-baslik" aria-describedby="nesne-ipucu" tabindex="-1">
       <div class="nesne-yazi">
         <h2 id="nesne-baslik">Çimen · 1 L süt kutusu</h2>
-        <p id="nesne-ipucu">Çevirmek için sürükle</p>
+        <p id="nesne-ipucu" aria-live="polite">Çevirmek için sürükle</p>
       </div>
       <div class="nesne-dugmeler">
+        <button id="nesne-onceki" class="nesne-ok" type="button" aria-label="Önceki sayfa" aria-disabled="true">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M10 3 5 8l5 5" /></svg>
+        </button>
+        <button id="nesne-sonraki" class="nesne-ok" type="button" aria-label="Sonraki sayfa">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="m6 3 5 5-5 5" /></svg>
+        </button>
         <a id="nesne-incele" class="nesne-incele" href="sayfalar/#/akis/1-4">İncele</a>
         <button id="nesne-kapat" class="nesne-kapat" type="button">Kapat</button>
       </div>
