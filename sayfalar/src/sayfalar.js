@@ -51,9 +51,11 @@ const KISA_AD = { '01': 'Marka', '02': 'Web', '03': 'Yayın', '04': 'Reklam', '0
 const kisaAd = k => KISA_AD[k.no] || k.kod;
 const BUYUK = s => s.toLocaleUpperCase('tr');
 // Akışta büyük durak olan işler; bölümün diğer işleri bölüm sonunda "Bu bölümde ayrıca" kartlarında durur
-const ONE_CIKAN = new Set(['1.1', '1.2', '1.4', '2.1', '2.2', '3.1', '3.2', '4.1', '4.2', '5.1', '5.3', '5.4']);
+const ONE_CIKAN = new Set(['1.1', '1.2', '1.4', '2.1', '2.2', '3.1', '3.2', '3.6', '4.1', '4.2', '5.1', '5.3', '5.4', '5.6']);
 // Video bölümünde filmin afişi üstünde oynayan kısa, sessiz döngü (medya/dongu, ffmpeg ile 6 sn; medya/video dışında, çünkü web yayını medya/video/ altını ayrıca sıkıştırıp yalnız üst düzey mp4leri kopyalar)
-const DONGULU = new Set(['fabrika_tanitim_filmi', 'sanse_reklam', 'burger_king_reklam', 'loser_sarki_animasyonu']);
+// Tüm işler küçük resminde üstten kırpılan kapaklar: Tola'nın mozaiğinde logo üstte, ortadan kırpınca yarım kalıyor
+const USTTEN_KIRP = new Set(['3.6']);
+const DONGULU = new Set(['fabrika_tanitim_filmi', 'sanse_reklam', 'burger_king_reklam', 'loser_sarki_animasyonu', 'odev_film']);
 const filmMi = i => Boolean(i.video || i.parcalar?.some(p => p.video));
 
 // Etiket koçanındaki barkod: koddan türeyen, hep aynı çizgiler
@@ -359,7 +361,7 @@ function sayfaAkis() {
 
 // ---------------------------------------------------------------- tüm işler
 function sayfaIsler() {
-  const kart = i => `<li><a class="dizin-kart" href="${isAdres(i.no)}"><span class="dizin-gorsel${i.kapak.tur === 'ekran' ? ' ekran' : ''}">` +
+  const kart = i => `<li><a class="dizin-kart" href="${isAdres(i.no)}"><span class="dizin-gorsel${i.kapak.tur === 'ekran' ? ' ekran' : ''}${USTTEN_KIRP.has(i.no) ? ' ustten' : ''}">` +
     `${resim(i.kapak, { boy: '(max-width: 560px) 84px, (max-width: 960px) 24vw, 200px', alt: '' })}${filmMi(i) ? `<span class="dizin-film">${IKON.oynat}</span>` : ''}</span>` +
     `<span class="dizin-no">${i.no}</span><b>${esc(i.ad)}</b></a></li>`;
   const bolumler = konular.map(k => `<section class="dizin-bolum" aria-labelledby="dizin-${k.no}">
@@ -516,8 +518,10 @@ function sayfaIs(no) {
     </aside></div>`;
   const govde = `<div class="is-govde">${i.metin.map((p, n) => `<p${n === 0 ? ' class="giris"' : ''}>${esc(p)}</p>`).join('')}` +
     `${i.uretim ? `<aside class="uretim-notu"><span class="ufak">ÜRETİM NOTU</span><p>${esc(i.uretim)}</p></aside>` : ''}</div>`;
+  // Bağlı işler birbirini gösteriyorsa aynı projenin parçalarıdır (ATAK, Fikir Atölyesi); göstermiyorsa yalnız benzer işlerdir (Tola, ÖDEV)
+  const projeParcasi = (i.baglar || []).every(n => (isBul(n)?.baglar || []).includes(i.no));
   const baglar = (i.baglar || []).length
-    ? `<section class="baglar kap" data-belir><p class="ufak">BU PROJENİN DİĞER PARÇALARI</p><div class="bag-liste">${i.baglar.map(n => {
+    ? `<section class="baglar kap" data-belir><p class="ufak">${projeParcasi ? 'BU PROJENİN DİĞER PARÇALARI' : 'BENZER İŞLER'}</p><div class="bag-liste">${i.baglar.map(n => {
         const b = isBul(n);
         return `<a class="bag" href="${isAdres(n)}">${resim(b.kapak, { boy: '112px', alt: '' })}<span><span class="ufak">${n} · ${esc(BUYUK(kisaAd(konuBul(b.konu))))}</span><b>${esc(b.ad)}</b></span>${IKON.ok}</a>`;
       }).join('')}</div></section>` : '';

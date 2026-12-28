@@ -38,13 +38,14 @@ export default {
    "italik": "Tipografi, illüstrasyon ve yayın",
    "slogan": "Harfle ve çizgiyle konuşmak.",
    "cikartma": "klein",
-   "ozet": "Klein ve H, İstanbul, bir kitap kapağı, takvim ve broşür",
+   "ozet": "Klein ve H, İstanbul, bir kitap kapağı, takvim, broşür ve Tola menüsü",
    "isler": [
     "3.1",
     "3.2",
     "3.3",
     "3.4",
-    "3.5"
+    "3.5",
+    "3.6"
    ]
   },
   {
@@ -67,13 +68,14 @@ export default {
    "italik": "Video ve hareketli grafik",
    "slogan": "Durağan fikirleri harekete geçirmek.",
    "cikartma": "kurgu",
-   "ozet": "Tanıtım filmi, üç reklam, bir şarkı animasyonu ve iki kısa film",
+   "ozet": "Tanıtım filmi, üç reklam, bir şarkı animasyonu, iki kısa film ve bir çizgi film",
    "isler": [
     "5.1",
     "5.2",
     "5.3",
     "5.4",
-    "5.5"
+    "5.5",
+    "5.6"
    ]
   }
  ],
@@ -2381,6 +2383,142 @@ export default {
    ]
   },
   {
+   "no": "3.6",
+   "konu": "03",
+   "ad": "Tola Restaurant menüsü",
+   "kisa": "Tola menüsü",
+   "etiket": "MENÜ · YAYIN TASARIMI",
+   "slogan": "Ova, deniz, dağ, göl.",
+   "metin": [
+    "Bademli’deki Tola Restaurant için 26 sayfalık sonbahar-kış menüsü. Tola’nın tadım menüleri dört coğrafyadan geliyor: ova, deniz, dağ ve göl; her birine kendi rengini, açılış sayfasını ve haritasını verdim.",
+    "Tadım menülerinden sonra yemek sayfaları geliyor: solda tam sayfa bir tabak, sağda liste, listenin altında yanına yakışan kadeh. Fiyatı yemeğin adının hemen yanına koydum; göz satırın sonuna gidip gelmiyor.",
+    "Başlıklar Big Caslon, yemek adları ve açıklamalar Garamond, bölge adları kalın Avenir Next."
+   ],
+   "uretim": "Yayın Grafiği dersi için yapıldı. Tabak, servis ve mutfak fotoğrafları Tola Restaurant’ın.",
+   "baglar": [
+    "3.4",
+    "1.5"
+   ],
+   "link": null,
+   "kunye": [
+    [
+     "DERS",
+     "Yayın Grafiği"
+    ],
+    [
+     "YIL",
+     "2026"
+    ],
+    [
+     "BOYUT",
+     "170 × 300 mm, 26 sayfa"
+    ],
+    [
+     "ARAÇLAR",
+     "InDesign, Photoshop"
+    ]
+   ],
+   "sira": 13,
+   "kapak": {
+    "b": "medya/3-6/kapak-mozaik-6520c8.webp",
+    "k": "medya/3-6/kapak-mozaik-6520c8-k.webp",
+    "w": 2400,
+    "h": 2096,
+    "kw": 1000,
+    "kh": 873,
+    "tur": "gorsel",
+    "yazi": "Kapak ve dört bölgenin açılış sayfaları."
+   },
+   "bloklar": [
+    {
+     "duzen": "tam",
+     "ust": "HARİTA",
+     "baslik": "Bursa’nın dört yüzü",
+     "metin": "Menü bir haritayla açılıyor. Bölge adlarının altında sayfa numaraları yazıyor, yani harita içindekiler gibi de kullanılıyor.",
+     "yazi": null,
+     "medya": [
+      {
+       "b": "medya/3-6/yayilim-02-03-harita-5d4136.webp",
+       "k": "medya/3-6/yayilim-02-03-harita-5d4136-k.webp",
+       "w": 2400,
+       "h": 2118,
+       "kw": 1000,
+       "kh": 882,
+       "tur": "gorsel",
+       "yazi": "Hikâye, içindekiler ve Bursa haritası."
+      }
+     ]
+    },
+    {
+     "duzen": "tam",
+     "ust": "BÖLGELER",
+     "baslik": "Solda malzeme, sağda rota",
+     "metin": "Her bölge karşılıklı iki sayfa. Solda o coğrafyanın malzemeleri ve adı, sağda dört aşamalı tadım menüsü var. Haritadaki numaralar menüdekilerle aynı: 01 Kapanca’nın levreği, 04 Trilye’nin zeytinyağı.",
+     "yazi": null,
+     "medya": [
+      {
+       "b": "medya/3-6/yayilim-06-07-deniz-8e1995.webp",
+       "k": "medya/3-6/yayilim-06-07-deniz-8e1995-k.webp",
+       "w": 2400,
+       "h": 2118,
+       "kw": 1000,
+       "kh": 882,
+       "tur": "gorsel",
+       "yazi": "Deniz bölümü."
+      }
+     ]
+    },
+    {
+     "duzen": "iki",
+     "ust": "YEMEKLER",
+     "baslik": "Önce tabak, sonra liste",
+     "metin": null,
+     "yazi": null,
+     "medya": [
+      {
+       "b": "medya/3-6/yayilim-14-15-baslangiclar-ac3d86.webp",
+       "k": "medya/3-6/yayilim-14-15-baslangiclar-ac3d86-k.webp",
+       "w": 2400,
+       "h": 2118,
+       "kw": 1000,
+       "kh": 882,
+       "tur": "gorsel",
+       "yazi": "Başlangıçlar."
+      },
+      {
+       "b": "medya/3-6/yayilim-18-19-ana-yemekler-29e3cc.webp",
+       "k": "medya/3-6/yayilim-18-19-ana-yemekler-29e3cc-k.webp",
+       "w": 2400,
+       "h": 2118,
+       "kw": 1000,
+       "kh": 882,
+       "tur": "gorsel",
+       "yazi": "Ana yemekler."
+      }
+     ]
+    },
+    {
+     "duzen": "metin-sol",
+     "ust": "KOKTEYLLER",
+     "baslik": "Victoria’nın seyir defteri",
+     "metin": "Tola’nın sandalyeleri Costa Victoria adlı bir yolcu gemisinden geliyor. Kokteyller de geminin uğradığı limanların adını taşıyor; sayfadaki iki lomboz bu limanları gösteriyor.",
+     "yazi": null,
+     "medya": [
+      {
+       "b": "medya/3-6/detay-22-liman-haritasi-28a773.webp",
+       "k": "medya/3-6/detay-22-liman-haritasi-28a773-k.webp",
+       "w": 1360,
+       "h": 1166,
+       "kw": 1000,
+       "kh": 857,
+       "tur": "gorsel",
+       "yazi": "Kokteyl sayfasındaki liman haritası."
+      }
+     ]
+    }
+   ]
+  },
+  {
    "no": "4.1",
    "konu": "04",
    "ad": "Urban Silence ve Marshall",
@@ -2403,7 +2541,7 @@ export default {
      "2026"
     ]
    ],
-   "sira": 13,
+   "sira": 14,
    "kapak": {
     "b": "medya/4-1/urban-afis-0f187a.webp",
     "k": "medya/4-1/urban-afis-0f187a-k.webp",
@@ -2533,7 +2671,7 @@ export default {
      "2026"
     ]
    ],
-   "sira": 14,
+   "sira": 15,
    "kapak": {
     "b": "medya/4-2/253008023-alieren-yolcu-rekl-s2-cf881d.webp",
     "k": "medya/4-2/253008023-alieren-yolcu-rekl-s2-cf881d-k.webp",
@@ -2687,7 +2825,7 @@ export default {
      "2026"
     ]
    ],
-   "sira": 15,
+   "sira": 16,
    "kapak": {
     "b": "medya/5-1/ana-0f72f6.webp",
     "k": "medya/5-1/ana-0f72f6-k.webp",
@@ -2806,7 +2944,7 @@ export default {
      "9:16 dikey"
     ]
    ],
-   "sira": 16,
+   "sira": 17,
    "kapak": {
     "b": "medya/5-2/genpar-iveco-kapak-b84893.webp",
     "k": "medya/5-2/genpar-iveco-kapak-b84893-k.webp",
@@ -2906,7 +3044,7 @@ export default {
      "2 reklam filmi"
     ]
    ],
-   "sira": 17,
+   "sira": 18,
    "kapak": {
     "b": "medya/5-3/ana-9e97bd.webp",
     "k": "medya/5-3/ana-9e97bd-k.webp",
@@ -3112,7 +3250,7 @@ export default {
      "Tame Impala, “Loser”"
     ]
    ],
-   "sira": 18,
+   "sira": 19,
    "kapak": {
     "b": "medya/5-4/ana-49b99d.webp",
     "k": "medya/5-4/ana-49b99d-k.webp",
@@ -3212,7 +3350,7 @@ export default {
      "2026"
     ]
    ],
-   "sira": 19,
+   "sira": 20,
    "kapak": {
     "b": "medya/5-5/18-mart-kapak-f46480.webp",
     "k": "medya/5-5/18-mart-kapak-f46480-k.webp",
@@ -3394,6 +3532,173 @@ export default {
          "yazi": ""
         }
        ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "no": "5.6",
+   "konu": "05",
+   "ad": "ÖDEV",
+   "kisa": "ÖDEV",
+   "etiket": "ÇİZGİ FİLM · SOSYAL SORUMLULUK",
+   "slogan": "Suyu korumak hepimizin ödevi.",
+   "metin": [
+    "Bursa’nın su sorununu bir ilkokul ödeviyle anlatan üç dakikalık çizgi film. Elif defterine su döngüsünü çiziyor, ama döngü şehirde her durakta kopuyor: azalan kar, yanan orman, kuruyan baraj, mor akan çay.",
+    "İkinci yarıda defter şehri dolaşıyor. Ormancı, BUSKİ ekibi, çiftçi ve balıkçı kopan çizgileri tek tek onarıyor; her durakta bize düşen de söyleniyor.",
+    "Filmde iki çizgi var. Elif’in çizgisi boya kalemi gibi titrek ve renkli, şehrinki temiz ve koyu lacivert. Şehirde önce yalnız suyun mavisi var; su kirlenince o da mora dönüyor, çizimler onarıldıkça öbür renkler geri geliyor."
+   ],
+   "uretim": "Hareketli Görüntü Montaj dersi için yapıldı.",
+   "baglar": [
+    "5.4",
+    "5.5"
+   ],
+   "link": null,
+   "kunye": [
+    [
+     "DERS",
+     "Hareketli Görüntü Montaj"
+    ],
+    [
+     "YIL",
+     "2026"
+    ],
+    [
+     "SÜRE",
+     "3 dakika"
+    ],
+    [
+     "KAPSAM",
+     "Araştırma, senaryo, storyboard, film"
+    ]
+   ],
+   "sira": 21,
+   "kapak": {
+    "b": "medya/5-6/kapak-elif-masada-15920c.webp",
+    "k": "medya/5-6/kapak-elif-masada-15920c-k.webp",
+    "w": 1920,
+    "h": 1080,
+    "kw": 1000,
+    "kh": 563,
+    "tur": "kare",
+    "yazi": "Elif ödevinin başında."
+   },
+   "video": {
+    "src": "medya/video/odev_film.mp4",
+    "w": 1600,
+    "h": 900,
+    "sure": 180.0,
+    "afis": "medya/5-6/odev_film-afis.webp",
+    "yazi": "",
+    "dongu": false,
+    "tur": "video"
+   },
+   "bloklar": [
+    {
+     "duzen": "dort",
+     "ust": "AKIŞ",
+     "baslik": null,
+     "metin": null,
+     "yazi": "Kuruyan baraj · mor akan çay · onarılan çizim · bize uzanan kalem.",
+     "medya": [
+      {
+       "b": "medya/5-6/kare-1-kuru-baraj-5e1ffa.webp",
+       "k": "medya/5-6/kare-1-kuru-baraj-5e1ffa-k.webp",
+       "w": 1920,
+       "h": 1080,
+       "kw": 1000,
+       "kh": 563,
+       "tur": "kare",
+       "yazi": ""
+      },
+      {
+       "b": "medya/5-6/kare-2-mor-cay-41c5a7.webp",
+       "k": "medya/5-6/kare-2-mor-cay-41c5a7-k.webp",
+       "w": 1920,
+       "h": 1080,
+       "kw": 1000,
+       "kh": 563,
+       "tur": "kare",
+       "yazi": ""
+      },
+      {
+       "b": "medya/5-6/kare-3-onarilan-cizgi-926be8.webp",
+       "k": "medya/5-6/kare-3-onarilan-cizgi-926be8-k.webp",
+       "w": 1920,
+       "h": 1080,
+       "kw": 1000,
+       "kh": 563,
+       "tur": "kare",
+       "yazi": ""
+      },
+      {
+       "b": "medya/5-6/kare-4-ve-sen-45faed.webp",
+       "k": "medya/5-6/kare-4-ve-sen-45faed-k.webp",
+       "w": 1920,
+       "h": 1080,
+       "kw": 1000,
+       "kh": 563,
+       "tur": "kare",
+       "yazi": ""
+      }
+     ]
+    },
+    {
+     "duzen": "iki",
+     "ust": "DEFTER",
+     "baslik": "Kopan döngü",
+     "metin": "Ağaçlar kararmış, baraj çatlamış, dere mora dönmüş. İkinci yarıda bu sayfa şehirdeki insanların eliyle yeniden çiziliyor.",
+     "yazi": null,
+     "medya": [
+      {
+       "b": "medya/5-6/defter-1-dongu-26b8fb.webp",
+       "k": "medya/5-6/defter-1-dongu-26b8fb-k.webp",
+       "w": 1920,
+       "h": 1080,
+       "kw": 1000,
+       "kh": 563,
+       "tur": "kare",
+       "yazi": "Elif’in çizdiği döngü."
+      },
+      {
+       "b": "medya/5-6/defter-2-kopan-dongu-a151a0.webp",
+       "k": "medya/5-6/defter-2-kopan-dongu-a151a0-k.webp",
+       "w": 1920,
+       "h": 1080,
+       "kw": 1000,
+       "kh": 563,
+       "tur": "kare",
+       "yazi": "Aynı sayfa, filmin ortasında."
+      }
+     ]
+    },
+    {
+     "duzen": "iki",
+     "ust": "STORYBOARD",
+     "baslik": "14 sahne, 63 kare",
+     "metin": "Her karenin süresi, sesi ve ekran yazısı storyboard’da. Filmdeki rakamların kaynakları da senaryoda tek tek yazılı.",
+     "yazi": null,
+     "medya": [
+      {
+       "b": "medya/5-6/04-storyboard-s2-295d56.webp",
+       "k": "medya/5-6/04-storyboard-s2-295d56-k.webp",
+       "w": 2400,
+       "h": 1696,
+       "kw": 1000,
+       "kh": 707,
+       "tur": "belge",
+       "yazi": "Açılış."
+      },
+      {
+       "b": "medya/5-6/04-storyboard-s11-bd2cec.webp",
+       "k": "medya/5-6/04-storyboard-s11-bd2cec-k.webp",
+       "w": 2400,
+       "h": 1696,
+       "kw": 1000,
+       "kh": 707,
+       "tur": "belge",
+       "yazi": "Kapanışa doğru."
       }
      ]
     }
