@@ -2390,7 +2390,7 @@ export default {
    "etiket": "MENÜ · YAYIN TASARIMI",
    "slogan": "Ova, deniz, dağ, göl.",
    "metin": [
-    "Bademli’deki Tola Restaurant için 26 sayfalık sonbahar-kış menüsü. Tola’nın tadım menüleri dört coğrafyadan geliyor: ova, deniz, dağ ve göl; her birine kendi rengini, açılış sayfasını ve haritasını verdim.",
+    "Bademli’deki Tola Restaurant için 28 sayfalık sonbahar-kış menüsü. Tola’nın tadım menüleri dört coğrafyadan geliyor: ova, deniz, dağ ve göl; her birine kendi rengini, açılış sayfasını ve haritasını verdim.",
     "Tadım menülerinden sonra yemek sayfaları geliyor: solda tam sayfa bir tabak, sağda liste, listenin altında yanına yakışan kadeh. Fiyatı yemeğin adının hemen yanına koydum; göz satırın sonuna gidip gelmiyor.",
     "Başlıklar Big Caslon, yemek adları ve açıklamalar Garamond, bölge adları kalın Avenir Next."
    ],
@@ -2411,7 +2411,7 @@ export default {
     ],
     [
      "BOYUT",
-     "170 × 300 mm, 26 sayfa"
+     "170 × 300 mm, 28 sayfa"
     ],
     [
      "ARAÇLAR",
@@ -2508,9 +2508,9 @@ export default {
        "b": "medya/3-6/detay-22-liman-haritasi-28a773.webp",
        "k": "medya/3-6/detay-22-liman-haritasi-28a773-k.webp",
        "w": 1360,
-       "h": 1166,
+       "h": 1187,
        "kw": 1000,
-       "kh": 857,
+       "kh": 873,
        "tur": "gorsel",
        "yazi": "Kokteyl sayfasındaki liman haritası."
       }
